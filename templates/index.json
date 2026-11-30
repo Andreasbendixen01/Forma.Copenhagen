@@ -50,18 +50,32 @@
             "link": "",
             "alignment": "left"
           }
+        },
+        "slide_jLAnB4": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Ikke-navngivet-1_111d4ac6-f5ad-4b42-b287-53d1a799ee57.png",
+            "show_content": true,
+            "eyebrow": "#WARDROBE",
+            "title": "",
+            "description": "",
+            "button_text": "",
+            "link": "",
+            "alignment": "left"
+          }
         }
       },
       "block_order": [
         "slide_aFwN9i",
         "slide_YFN8j8",
-        "slide_gixrtn"
+        "slide_gixrtn",
+        "slide_jLAnB4"
       ],
       "name": "FORMA Editorial Slider",
       "settings": {
         "slide_width": 48,
-        "desktop_height": 74,
-        "slide_gap": 6,
+        "desktop_height": 65,
+        "slide_gap": 5,
         "border_radius": 0,
         "arrow_offset": 20,
         "content_left": 50,
