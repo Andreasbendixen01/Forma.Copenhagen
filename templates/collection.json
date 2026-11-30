@@ -11,6 +11,7 @@
   "sections": {
     "collection-banner": {
       "type": "collection-banner",
+      "disabled": true,
       "settings": {
         "color_scheme": "",
         "image_size": "auto",
@@ -30,6 +31,9 @@
     "main": {
       "type": "main-collection",
       "settings": {
+        "show_collection_breadcrumb": true,
+        "show_collection_intro": true,
+        "show_collection_seo_text": true,
         "color_scheme": "",
         "hide_product_information": false,
         "products_per_page": 48,
