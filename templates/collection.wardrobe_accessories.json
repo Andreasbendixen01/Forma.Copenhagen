@@ -47,23 +47,6 @@
             "overlay_opacity": 10
           }
         },
-        "collection_qUq6JE": {
-          "type": "collection",
-          "settings": {
-            "color_scheme": "scheme-6d7fbbd5-e9b9-4f26-a9f4-3af9c4eb667b",
-            "collection": "mens-shirt",
-            "image": "shopify://shop_images/Productbackground_24849e8d-6393-482f-b94a-f4e5b525b95b.png",
-            "expand_collection": false,
-            "content_position": "place-self-center text-center",
-            "subheading": "Belts",
-            "title": "",
-            "button_text": "",
-            "button_link": "",
-            "button_style": "solid",
-            "overlay_color": "#000000",
-            "overlay_opacity": 10
-          }
-        },
         "collection_RNVNAn": {
           "type": "collection",
           "settings": {
@@ -81,15 +64,32 @@
             "overlay_opacity": 10
           }
         },
+        "collection_qUq6JE": {
+          "type": "collection",
+          "settings": {
+            "color_scheme": "scheme-6d7fbbd5-e9b9-4f26-a9f4-3af9c4eb667b",
+            "collection": "mens-shirt",
+            "image": "shopify://shop_images/Productbackground_24849e8d-6393-482f-b94a-f4e5b525b95b.png",
+            "expand_collection": false,
+            "content_position": "place-self-center text-center",
+            "subheading": "Belts",
+            "title": "",
+            "button_text": "",
+            "button_link": "",
+            "button_style": "solid",
+            "overlay_color": "#000000",
+            "overlay_opacity": 10
+          }
+        },
         "collection_kL8jgt": {
           "type": "collection",
           "settings": {
             "color_scheme": "scheme-6d7fbbd5-e9b9-4f26-a9f4-3af9c4eb667b",
             "collection": "mens-sweatshirt-hoodies",
-            "image": "shopify://shop_images/19777534_1002172_844-Delicioso-Brown_01_8a0e2cca-e122-4f68-b97b-00d9adfa0a2d.png",
+            "image": "shopify://shop_images/Product_background_76aeb712-d8f8-487e-898f-387231378ebf.png",
             "expand_collection": false,
             "content_position": "place-self-center text-center",
-            "subheading": "Sweatshirt & hoodies",
+            "subheading": "Hats & Caps",
             "title": "",
             "button_text": "",
             "button_link": "",
@@ -103,27 +103,10 @@
           "settings": {
             "color_scheme": "scheme-6d7fbbd5-e9b9-4f26-a9f4-3af9c4eb667b",
             "collection": "mens-jackets-coats",
-            "image": "shopify://shop_images/19777534_1002172_844-Delicioso-Brown_01_e05ba559-78cf-4687-9ccc-5244a5480929.png",
+            "image": "shopify://shop_images/Product_background_bdb33836-82ee-4c39-8fa8-c9f34bd94d94.png",
             "expand_collection": false,
             "content_position": "place-self-center text-center",
-            "subheading": "Jackets & Coats",
-            "title": "",
-            "button_text": "",
-            "button_link": "",
-            "button_style": "solid",
-            "overlay_color": "#000000",
-            "overlay_opacity": 10
-          }
-        },
-        "collection_8C8YLJ": {
-          "type": "collection",
-          "settings": {
-            "color_scheme": "scheme-6d7fbbd5-e9b9-4f26-a9f4-3af9c4eb667b",
-            "collection": "mens-shoes",
-            "image": "shopify://shop_images/19777534_1002172_844-Delicioso-Brown_01_c4801256-5e75-4959-87c3-27a22b769a43.png",
-            "expand_collection": false,
-            "content_position": "place-self-center text-center",
-            "subheading": "Shoes",
+            "subheading": "Socks",
             "title": "",
             "button_text": "",
             "button_link": "",
@@ -135,11 +118,10 @@
       },
       "block_order": [
         "collection_zFWWJG",
-        "collection_qUq6JE",
         "collection_RNVNAn",
+        "collection_qUq6JE",
         "collection_kL8jgt",
-        "collection_V9jf3q",
-        "collection_8C8YLJ"
+        "collection_V9jf3q"
       ],
       "name": "t:sections.collection_list.presets.collection_list.name",
       "settings": {
