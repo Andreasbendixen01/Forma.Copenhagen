@@ -34,7 +34,7 @@
           "type": "collection",
           "settings": {
             "color_scheme": "scheme-6d7fbbd5-e9b9-4f26-a9f4-3af9c4eb667b",
-            "collection": "mens-t-shirt",
+            "collection": "tops-t-shirt",
             "image": "shopify://shop_images/Productbackground1_280b6daf-70ba-495d-b61f-2befd5ee46a8.png",
             "expand_collection": false,
             "content_position": "place-self-center text-center",
@@ -51,7 +51,7 @@
           "type": "collection",
           "settings": {
             "color_scheme": "scheme-6d7fbbd5-e9b9-4f26-a9f4-3af9c4eb667b",
-            "collection": "mens-shirt",
+            "collection": "womens-shirts-blouses",
             "image": "shopify://shop_images/Product_background_2b14a2d0-52c4-4248-8e50-0b01ddb45897.png",
             "expand_collection": false,
             "content_position": "place-self-center text-center",
