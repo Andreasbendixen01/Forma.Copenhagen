@@ -10831,3 +10831,12 @@ section[id*="blog_posts"] .section-stack {
 
 
 
+
+/* Tabeller i artikler: knæk ikke ord midt i (fx SS25), hold første kolonne på én linje */
+.prose table :is(th, td) {
+  overflow-wrap: normal;
+}
+
+.prose table :is(th, td):first-child {
+  white-space: nowrap;
+}
