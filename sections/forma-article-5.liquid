@@ -202,8 +202,7 @@
 <script>
   /* FORMA ARTICLE: product cards next to product links in the text.
      A link to one of the store's products shows that product.
-     Any other text link is matched to a store product through Shopify search (by the link text);
-     links with no matching product get no card. Image links are ignored. */
+     Other links (collections, pages, external sites) get no card; nothing is guessed from link text. Image links are ignored. */
   (function () {
     var root = document.querySelector('#shopify-section-{{ section.id }} .fa5');
     if (!root) return;
@@ -298,15 +297,6 @@
           }
           return;
         }
-
-        var key = text.toLowerCase();
-        if (seenText[key]) return;
-        seenText[key] = true;
-        var q = searchRoot + '.json?q=' + encodeURIComponent(text) + '&resources[type]=product&resources[limit]=1&resources[options][unavailable_products]=last';
-        fetch(q).then(function (r) { return r.ok ? r.json() : null; }).then(function (data) {
-          var list = data && data.resources && data.resources.results && data.resources.results.products;
-          if (list && list.length) addCard(a, fromSearch(list[0]));
-        }).catch(function () {});
       });
     }
 
