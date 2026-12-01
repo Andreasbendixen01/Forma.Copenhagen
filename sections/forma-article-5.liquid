@@ -90,7 +90,7 @@
   /* Product cards in a rail to the right of the text */
   #shopify-section-{{ section.id }} .fa5-rail { display: none; }
   @media screen and (min-width: 1280px) {
-    #shopify-section-{{ section.id }} .fa5-main { display: grid; grid-template-columns: minmax(0, 960px) 240px; justify-content: space-between; gap: 32px; }
+    #shopify-section-{{ section.id }} .fa5-main { display: grid; grid-template-columns: minmax(0, 960px) 240px; justify-content: center; gap: 56px; }
     #shopify-section-{{ section.id }} .fa5-rail { display: block; position: relative; }
   }
   #shopify-section-{{ section.id }} .fa5-card { position: absolute; left: 0; right: 0; display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 14px; align-items: center; padding: 12px; border: 1px solid var(--fa5-line); background: #fff; color: var(--fa5-text); text-decoration: none; opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease, border-color .2s ease; pointer-events: none; }

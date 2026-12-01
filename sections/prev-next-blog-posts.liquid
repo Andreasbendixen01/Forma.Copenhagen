@@ -309,6 +309,44 @@
     }
   }
 
+  /* Desktop: full width aligned with the rest of the page (same side margin as "Shop the Story"),
+     more and smaller cards, magazine heading font. Phones and tablets keep the original layout. */
+  @media screen and (min-width: 1000px) {
+    #shopify-section-{{ section.id }} .forma-journal-slider__container {
+      width: auto;
+      margin-inline: var(--container-gutter, 20px);
+    }
+    #shopify-section-{{ section.id }} .forma-journal-slider__viewport {
+      width: 100%;
+    }
+    #shopify-section-{{ section.id }} .forma-journal-slider__header {
+      border-top-color: rgb(var(--text-color));
+    }
+    #shopify-section-{{ section.id }} .forma-journal-slider__heading {
+      max-width: none;
+      font-family: "Cormorant Garamond", "Times New Roman", Georgia, serif;
+      font-size: clamp(36px, 3vw, 52px);
+      letter-spacing: -.02em;
+    }
+    #shopify-section-{{ section.id }} .forma-journal-slider__track {
+      grid-auto-columns: minmax(0, calc((100% - var(--forma-slider-gap) * 3) / 3.3)) !important;
+      padding-right: 0;
+    }
+    #shopify-section-{{ section.id }} .forma-journal-slider__slide .forma-journal-card__media {
+      aspect-ratio: 4 / 3;
+    }
+    #shopify-section-{{ section.id }} .forma-journal-slider__slide .forma-journal-card__title {
+      font-family: "Cormorant Garamond", "Times New Roman", Georgia, serif;
+      font-size: clamp(22px, 1.6vw, 28px);
+      line-height: 1.15;
+      letter-spacing: -.01em;
+    }
+  }
+  @media screen and (min-width: 2000px) {
+    #shopify-section-{{ section.id }} .forma-journal-slider__track {
+      grid-auto-columns: minmax(0, calc((100% - var(--forma-slider-gap) * 4) / 4.3)) !important;
+    }
+  }
   @media (prefers-reduced-motion: reduce) {
     #shopify-section-{{ section.id }}
       .forma-journal-slider__track {
