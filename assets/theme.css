@@ -10837,6 +10837,22 @@ header cart-count,
   display: none !important;
 }
 
+/* Move the header icons slightly to the right */
+header a[href*="/account"],
+header a[href*="/search"],
+header [href*="wishlist" i],
+header [aria-label*="account" i],
+header [aria-label*="search" i],
+header [aria-label*="wishlist" i],
+.header a[href*="/account"],
+.header a[href*="/search"],
+.header [href*="wishlist" i],
+.header [aria-label*="account" i],
+.header [aria-label*="search" i],
+.header [aria-label*="wishlist" i] {
+  transform: translateX(24px);
+}
+
 
 
 
