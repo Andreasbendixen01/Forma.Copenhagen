@@ -10837,7 +10837,7 @@ header cart-count,
   display: none !important;
 }
 
-/* Move the header icons slightly to the right */
+/* Move the header icons right, so they end where the cart used to be */
 header a[href*="/account"],
 header a[href*="/search"],
 header [href*="wishlist" i],
@@ -10850,7 +10850,7 @@ header [aria-label*="wishlist" i],
 .header [aria-label*="account" i],
 .header [aria-label*="search" i],
 .header [aria-label*="wishlist" i] {
-  transform: translateX(46px);
+  transform: translateX(58px);
 }
 
 
