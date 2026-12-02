@@ -34,7 +34,7 @@
           "type": "collection",
           "settings": {
             "color_scheme": "scheme-6d7fbbd5-e9b9-4f26-a9f4-3af9c4eb667b",
-            "collection": "mens-t-shirt",
+            "collection": "accessories",
             "image": "shopify://shop_images/Product_background_2e649265-6e04-4536-b728-8fa26f66bc2c.png",
             "expand_collection": false,
             "content_position": "place-self-center text-center",
@@ -51,7 +51,7 @@
           "type": "collection",
           "settings": {
             "color_scheme": "scheme-6d7fbbd5-e9b9-4f26-a9f4-3af9c4eb667b",
-            "collection": "mens-knitwear",
+            "collection": "scarves",
             "image": "shopify://shop_images/Product_background_b5be6448-122b-40d5-996c-802aa173716f.png",
             "expand_collection": false,
             "content_position": "place-self-center text-center",
@@ -68,7 +68,7 @@
           "type": "collection",
           "settings": {
             "color_scheme": "scheme-6d7fbbd5-e9b9-4f26-a9f4-3af9c4eb667b",
-            "collection": "mens-shirt",
+            "collection": "belts",
             "image": "shopify://shop_images/Productbackground_24849e8d-6393-482f-b94a-f4e5b525b95b.png",
             "expand_collection": false,
             "content_position": "place-self-center text-center",
@@ -102,7 +102,7 @@
           "type": "collection",
           "settings": {
             "color_scheme": "scheme-6d7fbbd5-e9b9-4f26-a9f4-3af9c4eb667b",
-            "collection": "mens-jackets-coats",
+            "collection": "socks",
             "image": "shopify://shop_images/Product_background_bdb33836-82ee-4c39-8fa8-c9f34bd94d94.png",
             "expand_collection": false,
             "content_position": "place-self-center text-center",
