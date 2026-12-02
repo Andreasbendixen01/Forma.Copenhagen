@@ -42,9 +42,23 @@
             "label": "Brands",
             "description": "Stories from the brands we carry. Pick a brand to read more about it."
           }
+        },
+        "the_form": {
+          "type": "topic",
+          "settings": {
+            "label": "The Form",
+            "tag": "The Form",
+            "description": "Restaurants, places and the people behind them."
+          }
         }
       },
-      "block_order": ["wardrobe", "lifestyle", "home", "brands"],
+      "block_order": [
+        "wardrobe",
+        "lifestyle",
+        "home",
+        "the_form",
+        "brands"
+      ],
       "settings": {
         "heading": "Forma Magazine",
         "intro": "",
@@ -67,5 +81,7 @@
       }
     }
   },
-  "order": ["magazine"]
+  "order": [
+    "magazine"
+  ]
 }

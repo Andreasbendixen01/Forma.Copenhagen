@@ -149,6 +149,23 @@
                 assign tag_handles = tag_handles | append: tag_handle | append: ' '
               endfor
 
+              comment
+                An article tagged with a brand also gets that brand's category (e.g. Les Deux -> Wardrobe)
+              endcomment
+              for brand in brand_entries
+                if brand.brand_name.value != blank and brand.category.value != blank
+                  assign brand_handle = brand.brand_name.value | handleize
+                  assign needle = ' ' | append: brand_handle | append: ' '
+                  if tag_handles contains needle
+                    assign category_handle = brand.category.value | handleize
+                    assign category_needle = ' ' | append: category_handle | append: ' '
+                    unless tag_handles contains category_needle
+                      assign tag_handles = tag_handles | append: category_handle | append: ' '
+                    endunless
+                  endif
+                endif
+              endfor
+
               assign badge = ''
               for brand in brand_entries
                 if badge == '' and brand.brand_name.value != blank
