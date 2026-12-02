@@ -10827,6 +10827,15 @@ section[id*="blog_posts"] .section-stack {
   }
 }
 
+/* Hide the cart icon in the header (hidden, not deleted) */
+header a[href$="/cart"],
+.header a[href$="/cart"],
+header [aria-controls*="cart" i],
+.header [aria-controls*="cart" i],
+header cart-count,
+.header cart-count {
+  display: none !important;
+}
 
 
 
