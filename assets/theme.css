@@ -10837,20 +10837,13 @@ header cart-count,
   display: none !important;
 }
 
-/* Move the header icons right, so they end where the cart used to be */
-header a[href*="/account"],
-header a[href*="/search"],
-header [href*="wishlist" i],
-header [aria-label*="account" i],
-header [aria-label*="search" i],
-header [aria-label*="wishlist" i],
-.header a[href*="/account"],
-.header a[href*="/search"],
-.header [href*="wishlist" i],
-.header [aria-label*="account" i],
-.header [aria-label*="search" i],
-.header [aria-label*="wishlist" i] {
-  transform: translateX(58px);
+/* Move the whole header icon group to the right, where the cart used to be */
+.header__secondary-nav,
+header [class*="secondary-nav"],
+header [class*="header__icons"],
+header [class*="header-icons"],
+header [class*="header__actions"] {
+  transform: translateX(34px) !important;
 }
 
 
