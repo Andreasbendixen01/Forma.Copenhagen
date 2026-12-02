@@ -23,7 +23,7 @@
         "information_heading": "Information",
         "forma_heading": "Forma",
         "social_heading": "Social",
-        "show_payment_icons": true,
+        "show_payment_icons": false,
         "show_powered_by_shopify": false,
         "show_country_selector": true,
         "show_country_name": true,
