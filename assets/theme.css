@@ -10850,7 +10850,7 @@ header [aria-label*="wishlist" i],
 .header [aria-label*="account" i],
 .header [aria-label*="search" i],
 .header [aria-label*="wishlist" i] {
-  transform: translateX(24px);
+  transform: translateX(46px);
 }
 
 
