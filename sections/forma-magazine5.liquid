@@ -83,23 +83,94 @@
   }
 </style>
 {%- liquid
-  assign all_articles = '' | split: ''
+  assign brand_entries = shop.metaobjects.forma_brand.values
+  assign mag_view = 'all'
+  if template.name == 'blog'
+    assign mag_view = 'blog'
+  elsif section.settings.view == 'brand'
+    assign mag_view = 'brand'
+  endif
+  assign magazine_url = request.path
+  if section.settings.magazine_page != blank and mag_view != 'all'
+    assign magazine_url = section.settings.magazine_page.url
+  endif
+  assign active_topic = 'all'
+  assign active_brand = ''
+  assign current_brand = nil
+  assign head_title = section.settings.all_label
+  assign head_text = section.settings.all_description
+  assign head_logo = nil
+
+  comment
+    Blogs to read: every category's blog plus the extra blogs in the section settings
+  endcomment
+  assign blog_handles = ''
+  for block in section.blocks
+    if block.type == 'topic' and block.settings.blog != blank
+      assign blog_handles = blog_handles | append: block.settings.blog.handle | append: ','
+    endif
+  endfor
   if section.settings.blog_1 != blank
-    assign all_articles = all_articles | concat: section.settings.blog_1.articles
+    assign blog_handles = blog_handles | append: section.settings.blog_1.handle | append: ','
   endif
   if section.settings.blog_2 != blank
-    assign all_articles = all_articles | concat: section.settings.blog_2.articles
+    assign blog_handles = blog_handles | append: section.settings.blog_2.handle | append: ','
   endif
   if section.settings.blog_3 != blank
-    assign all_articles = all_articles | concat: section.settings.blog_3.articles
+    assign blog_handles = blog_handles | append: section.settings.blog_3.handle | append: ','
   endif
-  assign all_articles = all_articles | sort: 'published_at' | reverse
-  assign brand_entries = shop.metaobjects.forma_brand.values
+  assign blog_list = blog_handles | split: ',' | uniq
+
+  assign all_articles = '' | split: ''
+  if mag_view == 'blog'
+    assign all_articles = all_articles | concat: blog.articles
+    for block in section.blocks
+      if block.type == 'topic' and block.settings.blog != blank and block.settings.blog.handle == blog.handle
+        assign active_topic = block.settings.tag | default: block.settings.label | handleize
+        assign head_title = block.settings.label
+        assign head_text = block.settings.description
+      endif
+    endfor
+    if active_topic == 'all'
+      assign active_topic = blog.handle
+      assign head_title = blog.title
+      assign head_text = ''
+    endif
+  else
+    for blog_handle in blog_list
+      if blogs[blog_handle] != blank
+        assign all_articles = all_articles | concat: blogs[blog_handle].articles
+      endif
+    endfor
+    assign all_articles = all_articles | sort: 'published_at' | reverse
+  endif
+
+  assign current_brand_tag = ''
+  if mag_view == 'brand'
+    assign active_topic = ''
+    assign brand_key = page.handle | remove_first: 'magazine-'
+    for brand in brand_entries
+      if brand.system.handle == brand_key and brand.brand_name.value != blank
+        assign current_brand = brand
+      endif
+    endfor
+    if current_brand != blank
+      assign current_brand_tag = current_brand.brand_name.value | handleize
+      assign active_brand = current_brand_tag
+      assign head_title = current_brand.brand_name.value
+      assign head_text = current_brand.description.value
+      assign head_logo = current_brand.logo.value
+    else
+      assign head_title = page.title
+      assign head_text = ''
+    endif
+  endif
 -%}
 <div
   id="fm-{{ section.id }}"
   class="fm fm5"
   data-fm5
+  data-fm5-view="{{ mag_view }}"
   data-per-page="{{ section.settings.per_page }}"
   style="--fm-bg: {{ section.settings.background }}; --fm-text: {{ section.settings.text }}; --fm-muted: {{ section.settings.muted }}; --fm-line: {{ section.settings.line }}; --fm-card: {{ section.settings.card_background }}; --fm-max: {{ section.settings.max_width }}px;"
 >
@@ -122,18 +193,18 @@
           blocks: section.blocks,
           all_label: section.settings.all_label,
           all_description: section.settings.all_description,
-          magazine_url: request.path,
-          active_topic: 'all',
-          active_brand: ''
+          magazine_url: magazine_url,
+          active_topic: active_topic,
+          active_brand: active_brand
         -%}
       </aside>
 
       <div class="fm5-main">
         <div class="fm5-head" data-fm5-head>
-          <div class="fm-head__logo" data-mag-logo hidden></div>
+          <div class="fm-head__logo" data-mag-logo {% if head_logo == blank %}hidden{% endif %}>{% if head_logo != blank %}<img src="{{ head_logo | image_url: width: 200 }}" alt="">{% endif %}</div>
           <div>
-            <h2 class="fm-head__title" data-mag-heading>{{ section.settings.all_label | escape }}</h2>
-            <p class="fm-head__text" data-mag-description {% if section.settings.all_description == blank %}hidden{% endif %}>{{ section.settings.all_description | escape }}</p>
+            <h2 class="fm-head__title" data-mag-heading>{{ head_title | escape }}</h2>
+            <p class="fm-head__text" data-mag-description {% if head_text == blank %}hidden{% endif %}>{{ head_text | escape }}</p>
           </div>
         </div>
 
@@ -166,6 +237,32 @@
                 endif
               endfor
 
+              comment
+                Articles in a category's blog belong to that category
+              endcomment
+              assign url_blog = article.url | split: '/blogs/' | last | split: '/' | first
+              for block in section.blocks
+                if block.type == 'topic' and block.settings.blog != blank and block.settings.blog.handle == url_blog
+                  assign blog_topic = block.settings.tag | default: block.settings.label | handleize
+                  assign blog_needle = ' ' | append: blog_topic | append: ' '
+                  unless tag_handles contains blog_needle
+                    assign tag_handles = tag_handles | append: blog_topic | append: ' '
+                  endunless
+                endif
+              endfor
+
+              assign show_card = true
+              if mag_view == 'brand'
+                assign brand_needle = ' ' | append: current_brand_tag | append: ' '
+                if current_brand_tag == blank
+                  assign show_card = false
+                else
+                  unless tag_handles contains brand_needle
+                    assign show_card = false
+                  endunless
+                endif
+              endif
+
               assign badge = ''
               for brand in brand_entries
                 if badge == '' and brand.brand_name.value != blank
@@ -196,6 +293,7 @@
                 assign excerpt = article.content | strip_html | strip | truncatewords: 30
               endif
             -%}
+            {%- if show_card -%}
             <article class="fm5-card" data-fm5-card data-tags="{{ tag_handles }}">
               <a class="fm5-card__link" href="{{ article.url }}">
                 <span class="fm5-card__media">
@@ -213,6 +311,7 @@
                 <span class="fm5-card__more" aria-hidden="true">{{ section.settings.read_label | escape }} →</span>
               </a>
             </article>
+            {%- endif -%}
           {%- endfor -%}
           {%- comment -%} Placeholder stories: preview only. Set "Placeholder articles" to 0 to remove them. {%- endcomment -%}
           {%- if section.settings.placeholder_count > 0 -%}
@@ -289,6 +388,7 @@
       });
       var visible = cards.slice();
       var shown = perPage;
+      var view = root.getAttribute("data-fm5-view") || "all";
 
       function draw() {
         cards.forEach(function (card) {
@@ -375,6 +475,7 @@
 
       Array.prototype.forEach.call(links, function (link) {
         link.addEventListener('click', function (event) {
+          if (view !== "all" || link.hasAttribute("data-mag-go")) return;
           event.preventDefault();
           var brand = link.getAttribute('data-mag-brand');
           if (brand) {
@@ -399,6 +500,17 @@
 
       function fromUrl() {
         var params = new URLSearchParams(window.location.search);
+        if (view !== 'all') {
+          visible = cards.slice();
+          shown = perPage;
+          draw();
+          return;
+        }
+        var goLink = params.get('brand') ? find('data-mag-brand', params.get('brand')) : find('data-mag-topic', params.get('topic'));
+        if (goLink && goLink.hasAttribute('data-mag-go')) {
+          window.location.replace(goLink.href);
+          return;
+        }
         if (params.get('brand')) {
           apply('brand', params.get('brand'), false);
         } else {
@@ -438,7 +550,9 @@
     { "type": "blog", "id": "blog_1", "label": "Blog 1" },
     { "type": "blog", "id": "blog_2", "label": "Blog 2" },
     { "type": "blog", "id": "blog_3", "label": "Blog 3" },
-    { "type": "paragraph", "content": "The newest article is shown large, the next two beside it. Articles appear under a category when they have its tag. Brand articles need the brand's name as a tag, e.g. Les Deux." },
+    { "type": "select", "id": "view", "label": "Page type", "options": [ { "value": "all", "label": "All articles" }, { "value": "brand", "label": "One brand (page name = brand)" } ], "default": "all", "info": "On blog templates the blog's own articles are shown automatically." },
+    { "type": "page", "id": "magazine_page", "label": "Magazine page", "info": "Where \"All articles\" links to from blogs and brand pages." },
+    { "type": "paragraph", "content": "The newest article is shown large, the next two beside it. Each category shows the articles in its blog. All articles shows every category's blog plus the blogs above. Brand articles need the brand's name as a tag, e.g. Les Deux." },
     { "type": "text", "id": "sections_label", "label": "Category menu label", "default": "Sections" },
     { "type": "text", "id": "all_label", "label": "All articles label", "default": "All articles" },
     { "type": "textarea", "id": "all_description", "label": "All articles intro", "default": "Everything from Forma, from wardrobe staples and the way we live to the homes and brands behind it, in one place." },
@@ -462,6 +576,7 @@
       "name": "Category",
       "settings": [
         { "type": "text", "id": "label", "label": "Label", "default": "Wardrobe" },
+        { "type": "blog", "id": "blog", "label": "Blog", "info": "The menu links to this blog, and its articles show here." },
         { "type": "text", "id": "tag", "label": "Article tag", "info": "Articles with this tag show up here. Uses the label if empty." },
         { "type": "textarea", "id": "description", "label": "Intro" }
       ]

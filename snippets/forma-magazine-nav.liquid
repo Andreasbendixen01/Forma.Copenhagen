@@ -35,7 +35,8 @@
             <li {{ block.shopify_attributes }}>
               <a
                 class="fm-nav__link{% if active_topic == topic_handle %} is-active{% endif %}"
-                href="{{ magazine_url }}?topic={{ topic_handle }}"
+                href="{% if block.settings.blog != blank %}{{ block.settings.blog.url }}{% else %}{{ magazine_url }}?topic={{ topic_handle }}{% endif %}"
+                {% if block.settings.blog != blank %}data-mag-go{% endif %}
                 data-mag-topic="{{ topic_handle }}"
                 data-title="{{ block.settings.label | escape }}"
                 data-description="{{ block.settings.description | escape }}"
@@ -58,10 +59,13 @@
                 {%- assign brand_name = brand.brand_name.value -%}
                 {%- if brand_name != blank -%}
                   {%- assign brand_handle = brand_name | handleize -%}
+                  {%- assign brand_page_handle = "magazine-" | append: brand.system.handle -%}
+                  {%- assign brand_page = pages[brand_page_handle] -%}
                   <li>
                     <a
                       class="fm-nav__link{% if active_brand == brand_handle %} is-active{% endif %}"
-                      href="{{ magazine_url }}?brand={{ brand_handle }}"
+                      href="{% if brand_page.url != blank %}{{ brand_page.url }}{% else %}{{ magazine_url }}?brand={{ brand_handle }}{% endif %}"
+                      {% if brand_page.url != blank %}data-mag-go{% endif %}
                       data-mag-brand="{{ brand_handle }}"
                       data-title="{{ brand_name | escape }}"
                       data-description="{{ brand.description.value | escape }}"
