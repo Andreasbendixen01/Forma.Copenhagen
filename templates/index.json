@@ -149,6 +149,7 @@
     },
     "forma_journal_slider_HJFewJ": {
       "type": "forma-journal-slider",
+      "disabled": true,
       "name": "Forma Journal",
       "settings": {
         "heading": "Forma Journal",
@@ -181,6 +182,7 @@
       "block_order": [
         "collection_LGdjYU"
       ],
+      "disabled": true,
       "name": "t:sections.featured_collections.presets.featured_collections.name",
       "settings": {
         "color_scheme": "",
