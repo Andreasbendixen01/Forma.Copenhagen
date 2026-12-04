@@ -293,7 +293,7 @@
             "location": "Copenhagen",
             "title": "Les Deux",
             "description": "",
-            "link": ""
+            "link": "shopify://collections/les-deux"
           }
         },
         "brand_TT3zYV": {
@@ -304,7 +304,7 @@
             "location": "Copenhagen",
             "title": "OPERA SPORT",
             "description": "",
-            "link": ""
+            "link": "shopify://collections/opera-sport"
           }
         },
         "brand_TRXGek": {
@@ -315,7 +315,7 @@
             "location": "Copenhagen",
             "title": "DEYS",
             "description": "",
-            "link": ""
+            "link": "shopify://collections/deys"
           }
         },
         "brand_dDeGbP": {
@@ -326,7 +326,7 @@
             "location": "Copenhagen",
             "title": "ERRANT",
             "description": "",
-            "link": ""
+            "link": "shopify://collections/errant"
           }
         }
       },
