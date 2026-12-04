@@ -147,16 +147,64 @@
         "hide_collection_title": false
       }
     },
-    "forma_places_nMNPjJ": {
-      "type": "forma-places",
-      "name": "FORMA Places",
+    "forma_brands_eq8jcp": {
+      "type": "forma-brands",
+      "blocks": {
+        "brand_mMax8i": {
+          "type": "brand",
+          "settings": {
+            "image": "shopify://shop_images/Ikke-navngivet-2_dcdb7e5a-b0f6-47dd-bf49-25811e8439b4.png",
+            "recommend": "FORMA RECOMMENDS",
+            "location": "Copenhagen",
+            "title": "AMBRA",
+            "description": "",
+            "link": ""
+          }
+        },
+        "brand_Bt4pbd": {
+          "type": "brand",
+          "settings": {
+            "image": "shopify://shop_images/Ikke-navngivet-21.png",
+            "recommend": "FORMA RECOMMENDS",
+            "location": "Copenhagen",
+            "title": "ESMEE",
+            "description": "",
+            "link": ""
+          }
+        },
+        "brand_TqeLWh": {
+          "type": "brand",
+          "settings": {
+            "image": "shopify://shop_images/Ikke-navngivet-2_289b99bc-be2c-4ce0-81d9-8ae413bb78ce.png",
+            "recommend": "FORMA RECOMMENDS",
+            "location": "Copenhagen",
+            "title": "RAVAGE",
+            "description": "",
+            "link": ""
+          }
+        },
+        "brand_34Dm8g": {
+          "type": "brand",
+          "settings": {
+            "image": "shopify://shop_images/Ikke-navngivet-2_e4cc28ec-5d9a-4715-ab37-39fb4bc05051.png",
+            "recommend": "FORMA RECOMMENDS",
+            "location": "Copenhagen",
+            "title": "THE MARKET ITALIAN",
+            "description": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "brand_mMax8i",
+        "brand_Bt4pbd",
+        "brand_TqeLWh",
+        "brand_34Dm8g"
+      ],
+      "name": "FORMA Brands",
       "settings": {
         "heading": "FORMA Places",
         "subheading": "",
-        "selected_blog": "forma-places-1",
-        "article_count": 12,
-        "card_label": "FORMA RECOMMENDS",
-        "show_content_fallback": true,
         "view_all_text": "View all →",
         "view_all_link": ""
       }
@@ -300,7 +348,7 @@
   "order": [
     "forma_editorial_slider_fPrKVY",
     "featured_collections_KVhnaK",
-    "forma_places_nMNPjJ",
+    "forma_brands_eq8jcp",
     "forma_the_form_thhiEV",
     "forma_brands_jUVW6W"
   ]
