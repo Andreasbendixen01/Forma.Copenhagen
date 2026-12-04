@@ -12,19 +12,6 @@
     "forma_editorial_slider_fPrKVY": {
       "type": "forma-editorial-slider",
       "blocks": {
-        "slide_aFwN9i": {
-          "type": "slide",
-          "settings": {
-            "image": "shopify://shop_images/Ikke-navngivet-1_ae811463-a4fd-45c9-8a6a-aa5784161975.png",
-            "show_content": true,
-            "eyebrow": "#Wardrobe",
-            "title": "",
-            "description": "",
-            "button_text": "",
-            "link": "",
-            "alignment": "left"
-          }
-        },
         "slide_YFN8j8": {
           "type": "slide",
           "settings": {
@@ -51,6 +38,19 @@
             "alignment": "left"
           }
         },
+        "slide_aFwN9i": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Ikke-navngivet-1_ae811463-a4fd-45c9-8a6a-aa5784161975.png",
+            "show_content": true,
+            "eyebrow": "#Wardrobe",
+            "title": "",
+            "description": "",
+            "button_text": "",
+            "link": "",
+            "alignment": "left"
+          }
+        },
         "slide_jLAnB4": {
           "type": "slide",
           "settings": {
@@ -66,9 +66,9 @@
         }
       },
       "block_order": [
-        "slide_aFwN9i",
         "slide_YFN8j8",
         "slide_gixrtn",
+        "slide_aFwN9i",
         "slide_jLAnB4"
       ],
       "name": "FORMA Editorial Slider",
