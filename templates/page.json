@@ -24,9 +24,9 @@
         "brand_REkatU": {
           "type": "brand",
           "settings": {
-            "brand_name": "NORSE PROJECT",
+            "brand_name": "DEYS",
             "category": "Wardrobe",
-            "image": "shopify://shop_images/Ikke-navngivet-1_5c92e4fb-ceed-4977-80f4-e4d08f7cf78d.png",
+            "image": "shopify://shop_images/Ikke-navngivet-2_09fc0ab4-4d15-41dc-8af2-04f540e2d8e6.png",
             "overlay_name": false,
             "brand_link": ""
           }
@@ -34,9 +34,9 @@
         "brand_cHcwNk": {
           "type": "brand",
           "settings": {
-            "brand_name": "ASKET",
+            "brand_name": "OPERA SPORT",
             "category": "Wardrobe",
-            "image": "shopify://shop_images/Ikke-navngivet-1_604616bf-4754-405a-9e64-cd5a2c25dd64.png",
+            "image": "shopify://shop_images/Ikke-navngivet-2.png",
             "overlay_name": false,
             "brand_link": ""
           }
@@ -44,9 +44,9 @@
         "brand_RyrmyJ": {
           "type": "brand",
           "settings": {
-            "brand_name": "FORÉT STUDIOS",
+            "brand_name": "ERRANT",
             "category": "Wardrobe",
-            "image": "shopify://shop_images/Ikke-navngivet-1_bb0cda98-d247-4361-a2c6-fd0ad2705e3a.png",
+            "image": "shopify://shop_images/Ikke-navngivet-1-Gendannet_fcd954c8-9e3c-433b-a2a0-b83056bdc3ec.png",
             "overlay_name": false,
             "brand_link": ""
           }
@@ -56,7 +56,47 @@
           "settings": {
             "brand_name": "LES DEUX",
             "category": "Wardrobe",
-            "image": "shopify://shop_images/Ikke-navngivet-1_ae811463-a4fd-45c9-8a6a-aa5784161975.png",
+            "image": "shopify://shop_images/Les_Deux_2b53d354-4d52-4242-a537-bd5454768d99.png",
+            "overlay_name": false,
+            "brand_link": ""
+          }
+        },
+        "brand_PTMn4n": {
+          "type": "brand",
+          "settings": {
+            "brand_name": "ESMEE",
+            "category": "The Form",
+            "image": "shopify://shop_images/Ikke-navngivet-21.png",
+            "overlay_name": false,
+            "brand_link": ""
+          }
+        },
+        "brand_rDQiQh": {
+          "type": "brand",
+          "settings": {
+            "brand_name": "THE MARKET ITALIAN",
+            "category": "The Form",
+            "image": "shopify://shop_images/Ikke-navngivet-2_e4cc28ec-5d9a-4715-ab37-39fb4bc05051.png",
+            "overlay_name": false,
+            "brand_link": ""
+          }
+        },
+        "brand_pz8NMC": {
+          "type": "brand",
+          "settings": {
+            "brand_name": "AMBRA",
+            "category": "The Form",
+            "image": "shopify://shop_images/Ikke-navngivet-2_dcdb7e5a-b0f6-47dd-bf49-25811e8439b4.png",
+            "overlay_name": false,
+            "brand_link": ""
+          }
+        },
+        "brand_TVWceP": {
+          "type": "brand",
+          "settings": {
+            "brand_name": "REVAGE",
+            "category": "The Form",
+            "image": "shopify://shop_images/Ikke-navngivet-2_289b99bc-be2c-4ce0-81d9-8ae413bb78ce.png",
             "overlay_name": false,
             "brand_link": ""
           }
@@ -66,7 +106,11 @@
         "brand_REkatU",
         "brand_cHcwNk",
         "brand_RyrmyJ",
-        "brand_nJDQCi"
+        "brand_nJDQCi",
+        "brand_PTMn4n",
+        "brand_rDQiQh",
+        "brand_pz8NMC",
+        "brand_TVWceP"
       ],
       "name": "Forma Brand Discover",
       "settings": {
@@ -78,7 +122,7 @@
         "card_width_tablet": 45,
         "card_width_mobile": 80,
         "card_gap": 5,
-        "image_ratio": "1/1",
+        "image_ratio": "4/5",
         "top_padding": 30,
         "bottom_padding": 40,
         "side_padding": 10,
