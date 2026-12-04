@@ -147,54 +147,6 @@
         "hide_collection_title": false
       }
     },
-    "forma_journal_slider_HJFewJ": {
-      "type": "forma-journal-slider",
-      "disabled": true,
-      "name": "Forma Journal",
-      "settings": {
-        "heading": "Forma Journal",
-        "subheading": "",
-        "blog": "forma-journal",
-        "articles_count": 8,
-        "background": "#ffffff",
-        "show_view_all": true,
-        "view_all_text": "View all",
-        "show_category": true,
-        "show_excerpt": false,
-        "show_read_more": false,
-        "read_more_text": "Read story"
-      }
-    },
-    "featured_collections_xNqKEV": {
-      "type": "featured-collections",
-      "blocks": {
-        "collection_LGdjYU": {
-          "type": "collection",
-          "settings": {
-            "collection": "the-forma-edit",
-            "products_count": 8,
-            "title": "The Forma Edit",
-            "link_url": "",
-            "link_text": "View all"
-          }
-        }
-      },
-      "block_order": [
-        "collection_LGdjYU"
-      ],
-      "disabled": true,
-      "name": "t:sections.featured_collections.presets.featured_collections.name",
-      "settings": {
-        "color_scheme": "",
-        "separate_section_with_border": false,
-        "stack_products": false,
-        "products_per_row_mobile": "2",
-        "products_per_row_desktop": 4,
-        "horizontal_spacing_factor": 0.2,
-        "vertical_spacing_factor": 0.2,
-        "hide_collection_title": false
-      }
-    },
     "forma_places_nMNPjJ": {
       "type": "forma-places",
       "name": "FORMA Places",
@@ -348,8 +300,6 @@
   "order": [
     "forma_editorial_slider_fPrKVY",
     "featured_collections_KVhnaK",
-    "forma_journal_slider_HJFewJ",
-    "featured_collections_xNqKEV",
     "forma_places_nMNPjJ",
     "forma_the_form_thhiEV",
     "forma_brands_jUVW6W"
