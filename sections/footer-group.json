@@ -28,7 +28,7 @@
         "bottom_link_1_label": "Blogs",
         "bottom_link_1_url": "",
         "bottom_link_2_label": "Collections",
-        "bottom_link_2_url": "shopify://collections/all",
+        "bottom_link_2_url": "shopify://collections",
         "show_country_selector": true,
         "show_country_name": true,
         "show_country_flag": true,
