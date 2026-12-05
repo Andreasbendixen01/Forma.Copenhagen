@@ -394,6 +394,27 @@
     color: rgba(23,23,23,0.42);
   }
 
+  #shopify-section-{{ section.id }} .forma-footer__bottom-links {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+  }
+
+  #shopify-section-{{ section.id }} .forma-footer__bottom-link {
+    font-size: 9px;
+    line-height: 1;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+    color: rgba(23,23,23,0.42);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  #shopify-section-{{ section.id }} .forma-footer__bottom-link:hover,
+  #shopify-section-{{ section.id }} .forma-footer__bottom-link:focus-visible {
+    color: rgba(23,23,23,0.85);
+  }
+
   #shopify-section-{{ section.id }} .forma-footer__shopify {
     font-size: 9px;
     color: rgba(23,23,23,0.35);
@@ -848,6 +869,17 @@
           © {{ 'now' | date: '%Y' }} — {{ shop.name }}
         </p>
 
+        {% if section.settings.bottom_link_1_label != blank or section.settings.bottom_link_2_label != blank %}
+          <nav class="forma-footer__bottom-links" aria-label="Footer">
+            {% if section.settings.bottom_link_1_label != blank %}
+              <a class="forma-footer__bottom-link" href="{{ section.settings.bottom_link_1_url | default: '/pages/magazine' }}">{{ section.settings.bottom_link_1_label | escape }}</a>
+            {% endif %}
+            {% if section.settings.bottom_link_2_label != blank %}
+              <a class="forma-footer__bottom-link" href="{{ section.settings.bottom_link_2_url | default: '#' }}">{{ section.settings.bottom_link_2_label | escape }}</a>
+            {% endif %}
+          </nav>
+        {% endif %}
+
         {% if section.settings.show_powered_by_shopify %}
           <span class="forma-footer__shopify">
             {{ powered_by_link }}
@@ -996,6 +1028,29 @@
       "id": "show_powered_by_shopify",
       "label": "Show powered by Shopify",
       "default": false
+    },
+    {
+      "type": "text",
+      "id": "bottom_link_1_label",
+      "label": "Bundlink 1 tekst",
+      "default": "Blogs"
+    },
+    {
+      "type": "url",
+      "id": "bottom_link_1_url",
+      "label": "Bundlink 1 link"
+    },
+    {
+      "type": "text",
+      "id": "bottom_link_2_label",
+      "label": "Bundlink 2 tekst",
+      "default": "Collections"
+    },
+    {
+      "type": "url",
+      "id": "bottom_link_2_url",
+      "label": "Bundlink 2 link",
+      "default": "/collections/all"
     },
     {
       "type": "header",

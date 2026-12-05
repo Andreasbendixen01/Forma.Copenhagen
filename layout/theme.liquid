@@ -64,7 +64,7 @@
     {{- 'theme.css' | asset_url | stylesheet_tag: preload: true -}}
     {{- 'forma.css' | asset_url | stylesheet_tag -}}
     {{ 'forma-dashboard.css' | asset_url | stylesheet_tag }}
-    <style id="forma-side-padding">:root { --forma-side-pad: 10px; } main#main { padding-inline: var(--forma-side-pad); } main#main .product-list { padding-inline: var(--forma-side-pad) !important; box-sizing: border-box; } main#main > .shopify-section-group-footer-group { margin-inline: calc(-1 * var(--forma-side-pad)) !important; }</style>
+    <style id="forma-side-padding">:root { --forma-side-pad: 10px; } .shopify-section--featured-collections { padding-inline: var(--forma-side-pad); box-sizing: border-box; } .shopify-section--featured-collections .product-list { padding-inline: var(--forma-side-pad) !important; box-sizing: border-box; }</style>
   </head>
 
   {% liquid
