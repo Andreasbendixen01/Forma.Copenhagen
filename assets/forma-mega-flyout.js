@@ -12,7 +12,7 @@
   var COLUMN_STAGGER = 100;
   var PANEL_DURATION = 250;
   var LEAVE_TOLERANCE = 250;   /* tid til at flytte musen fra menupunktet ned i menuen */
-  var RESET_DELAY = 500;       /* kategorier bliver hvide igen, hvis man ikke går til underpunkterne */
+  var RESET_DELAY = 0;         /* kategorier bliver hvide igen med det samme, hvis man ikke går til underpunkterne */
 
   function parts(menu) {
     var details = menu.closest('details');
@@ -154,17 +154,59 @@
     });
 
     /* Forlader man Men/Women/Accessories uden at gå over til underpunkterne eller billedet,
-       bliver kategorierne hvide igen efter et halvt sekund */
+       bliver kategorierne hvide igen med det samme (ligesom venstre kolonne) */
     var zones = menu.querySelectorAll('.fm-mm-groups, .fm-mm-panels, .fm-mm-images');
     function inZones(node) {
       if (!node) return false;
       for (var i = 0; i < zones.length; i++) { if (zones[i].contains(node)) return true; }
       return false;
     }
+    /* I Men/Women/Accessories-kolonnen: er musen ikke på et ord, nulstilles markeringen med det samme
+       (ligesom venstre kolonne) – medmindre musen er på vej til højre mod underpunkterne */
+    var groupsColumn = menu.querySelector('.fm-mm-groups');
+    var panelsColumn = menu.querySelector('.fm-mm-panels');
+    var leavePoint = null;
+
+    function sign(p1, p2, p3) {
+      return (p1.x - p3.x) * (p2.y - p3.y) - (p2.x - p3.x) * (p1.y - p3.y);
+    }
+    function inTriangle(p, a, b, c) {
+      var d1 = sign(p, a, b), d2 = sign(p, b, c), d3 = sign(p, c, a);
+      var hasNeg = d1 < 0 || d2 < 0 || d3 < 0;
+      var hasPos = d1 > 0 || d2 > 0 || d3 > 0;
+      return !(hasNeg && hasPos);
+    }
+
+    /* Husk hvor musen sidst var på ordet – så kan vi se, om den er på vej mod underpunkterne */
+    menu.querySelectorAll('[data-fm-group]').forEach(function (group) {
+      group.addEventListener('mousemove', function (event) {
+        leavePoint = { x: event.clientX, y: event.clientY };
+      });
+    });
+
+    if (groupsColumn) {
+      groupsColumn.addEventListener('mousemove', function (event) {
+        if (event.target.closest('[data-fm-group]')) return;
+        if (!menu.classList.contains('fm-has-sel')) return;
+        var point = { x: event.clientX, y: event.clientY };
+        if (leavePoint && panelsColumn) {
+          var target = panelsColumn.getBoundingClientRect();
+          /* Musen er inden for "trekanten" fra ordet hen mod underpunkterne: den er på vej derover */
+          if (inTriangle(point,
+                { x: leavePoint.x - 4, y: leavePoint.y },
+                { x: target.left + 20, y: target.top - 40 },
+                { x: target.left + 20, y: target.bottom + 40 })) return;
+        }
+        activate(menu, menu.__fmCurrent || '1', false);
+      });
+    }
+
     zones.forEach(function (zone) {
       zone.addEventListener('mouseenter', function () { clearTimeout(menu.__fmResetTimer); });
       zone.addEventListener('mouseleave', function (event) {
         if (inZones(event.relatedTarget)) return;
+        /* Mellemrummet mellem kolonnerne tæller ikke som at forlade menuen */
+        if (event.relatedTarget && event.relatedTarget.classList && event.relatedTarget.classList.contains('mega-menu__linklist')) return;
         clearTimeout(menu.__fmResetTimer);
         menu.__fmResetTimer = setTimeout(function () {
           if (menu.classList.contains('fm-has-sel')) activate(menu, menu.__fmCurrent || '1', false);
