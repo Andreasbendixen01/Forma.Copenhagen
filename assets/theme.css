@@ -10827,6 +10827,7 @@ section[id*="blog_posts"] .section-stack {
   }
 }
 
+<<<<<<< HEAD
 /* Move the header icons to the right, on desktop only */
 @media screen and (min-width: 1000px) {
   .header__secondary-nav,
@@ -10855,6 +10856,31 @@ section[id*="blog_posts"] .section-stack {
   }
 }
 
+=======
+/* Hide the cart icon in the header (hidden, not deleted) */
+header a[href$="/cart"],
+.header a[href$="/cart"],
+header [aria-controls*="cart" i],
+.header [aria-controls*="cart" i],
+header cart-count,
+.header cart-count {
+  display: none !important;
+}
+
+/* Move the whole header icon group to the right, where the cart used to be */
+.header__secondary-nav,
+header [class*="secondary-nav"],
+header [class*="header__icons"],
+header [class*="header-icons"],
+header [class*="header__actions"] {
+  transform: translateX(34px) !important;
+}
+
+
+
+
+
+>>>>>>> c31be7f (Import original live Shopify theme)
 /* Tabeller i artikler: knæk ikke ord midt i (fx SS25), hold første kolonne på én linje */
 .prose table :is(th, td) {
   overflow-wrap: normal;
@@ -10863,3 +10889,22 @@ section[id*="blog_posts"] .section-stack {
 .prose table :is(th, td):first-child {
   white-space: nowrap;
 }
+<<<<<<< HEAD
+=======
+
+/* FORMA – header og mega menu: tættere baggrund, så indholdet ikke skinner igennem, hvis browseren ikke slører */
+.shopify-section--header .header,
+.shopify-section--header x-header.header {
+  --background: 72 72 72 / 0.9 !important;
+  background: rgb(72 72 72 / 0.9) !important;
+}
+
+.shopify-section--header .header::before {
+  background: transparent !important;
+}
+
+.mega-menu {
+  --background: 125 125 125 / 0.92 !important;
+  background: rgb(125 125 125 / 0.92) !important;
+}
+>>>>>>> c31be7f (Import original live Shopify theme)

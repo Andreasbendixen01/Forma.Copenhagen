@@ -1,84 +1,13 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
-    "forma_magazine4_Y6taEX": {
-      "type": "forma-magazine4",
-      "blocks": {
-        "category_CXjCGV": {
-          "type": "category",
-          "settings": {
-            "title": "Wardrobe",
-            "nav_label": "",
-            "tagline": "Style, fits and the pieces worth building an outfit around.",
-            "blog": "forma-journal",
-            "tag": "",
-            "articles_count": 7,
-            "show_view_all": true
-          }
-        },
-        "category_P4qMkn": {
-          "type": "category",
-          "settings": {
-            "title": "The Lifestyle",
-            "nav_label": "",
-            "tagline": "Travel, culture, movement and the small things that make a day better.",
-            "blog": "forma-journal",
-            "tag": "",
-            "articles_count": 7,
-            "show_view_all": true
-          }
-        },
-        "category_cd83ft": {
-          "type": "category",
-          "settings": {
-            "title": "The Home",
-            "nav_label": "",
-            "tagline": "Interiors, design and objects that make a space feel like yours.",
-            "blog": "forma-journal",
-            "tag": "",
-            "articles_count": 7,
-            "show_view_all": true
-          }
-        },
-        "category_daPgAa": {
-          "type": "category",
-          "settings": {
-            "title": "The Form",
-            "nav_label": "",
-            "tagline": "Our take on form, function and the people behind the brands.",
-            "blog": "forma-journal",
-            "tag": "",
-            "articles_count": 7,
-            "show_view_all": true
-          }
-        }
-      },
-      "block_order": [
-        "category_CXjCGV",
-        "category_P4qMkn",
-        "category_cd83ft",
-        "category_daPgAa"
-      ],
-      "name": "Forma Magazine",
-      "settings": {
-        "show_nav": true
-      }
-    },
     "magazine": {
-      "type": "forma-magazine",
+      "type": "forma-magazine5",
       "blocks": {
         "wardrobe": {
           "type": "topic",
           "settings": {
             "label": "Wardrobe",
+            "blog": "wardrobe",
             "tag": "Wardrobe",
             "description": "Wardrobe staples, new arrivals and how to wear them."
           }
@@ -87,6 +16,7 @@
           "type": "topic",
           "settings": {
             "label": "The Lifestyle",
+            "blog": "lifestyle",
             "tag": "The Lifestyle",
             "description": "Skincare, grooming, fragrance and the small rituals of everyday life."
           }
@@ -95,8 +25,18 @@
           "type": "topic",
           "settings": {
             "label": "The Home",
+            "blog": "home",
             "tag": "The Home",
             "description": "Furniture, lighting and objects for a home with form."
+          }
+        },
+        "the_form": {
+          "type": "topic",
+          "settings": {
+            "label": "The Form",
+            "blog": "forma-places-1",
+            "tag": "The Form",
+            "description": "Restaurants, places and the people behind them."
           }
         },
         "brands": {
@@ -111,56 +51,50 @@
         "wardrobe",
         "lifestyle",
         "home",
+        "the_form",
         "brands"
       ],
-      "disabled": true,
       "settings": {
-        "hero_heading": "Forma Magazine",
-        "hero_text": "Stories on wardrobe, lifestyle, home and the brands we love",
-        "hero_height": 35,
-        "overlay": 20,
+        "heading": "Forma Magazine",
+        "title_font": "playfair_display_n4",
+        "tagline": "Fashion. Design. Lifestyle.",
+        "intro": "",
         "blog_1": "forma-journal",
-        "blog_2": "forma-places",
+        "blog_2": "",
         "blog_3": "",
+        "more_only_blog": "",
+        "view": "all",
+        "magazine_page": "magazine",
+        "sections_label": "Sections",
         "all_label": "All articles",
         "all_description": "Everything from Forma, from wardrobe staples and the way we live to the homes and brands behind it, in one place.",
+        "more_heading": "More stories",
+        "brand_card_ratio": "3 / 2",
+        "discover_label": "Discover",
         "read_label": "Read the article",
-        "show_blog_badge": false,
+        "per_page": 15,
+        "placeholder_count": 0,
+        "load_more_label": "Load more articles",
+        "show_intro": false,
         "empty_text": "No articles here yet. Check back soon.",
-        "columns": 3,
-        "max_width": 1920,
-        "background": "#ffffff",
+        "pad_side": 6,
+        "pad_side_mobile": 6,
+        "pad_top": 52,
+        "pad_top_mobile": 24,
+        "pad_bottom": 64,
+        "pad_bottom_mobile": 64,
+        "gap_x": 6,
+        "gap_y": 48,
+        "max_width": 1600,
+        "background": "#f7f5f1",
         "text": "#111111",
-        "muted": "#777777",
-        "line": "#dcdcdc",
-        "card_background": "#f4f3f0"
-      }
-    },
-    "brand_slider": {
-      "type": "forma-brand-marquee",
-      "disabled": true,
-      "settings": {
-        "heading": "",
-        "button_label": "Explore",
-        "show_name": false,
-        "link_to": "magazine",
-        "magazine_page": "magazine",
-        "blog_1": "forma-journal",
-        "blog_2": "forma-places",
-        "tile_width": 720,
-        "tile_height": 420,
-        "gap": 0,
-        "seconds_per_tile": 6,
-        "overlay": 35,
-        "background": "#ffffff",
-        "card_background": "#f4f3f0",
-        "text": "#111111"
+        "muted": "#5e5e5e",
+        "line": "#e3e0db",
+        "card_background": "#efece6"
       }
     }
   },
   "order": [
-    "forma_magazine4_Y6taEX",
-    "magazine",
-    "brand_slider"
+    "magazine"
   ]
 }

@@ -1,12 +1,3 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
     "magazine": {
@@ -77,11 +68,11 @@
         "load_more_label": "Load more articles",
         "empty_text": "No articles here yet. Check back soon.",
         "max_width": 1600,
-        "background": "#ffffff",
+        "background": "#f7f5f1",
         "text": "#111111",
         "muted": "#5e5e5e",
         "line": "#e3e0db",
-        "card_background": "#f4f3f0",
+        "card_background": "#efece6",
         "magazine_page": "magazine",
         "view": "all"
       }
