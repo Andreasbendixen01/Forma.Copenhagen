@@ -12,7 +12,7 @@
   var COLUMN_STAGGER = 100;
   var PANEL_DURATION = 250;
   var LEAVE_TOLERANCE = 250;   /* tid til at flytte musen fra menupunktet ned i menuen */
-  var RESET_DELAY = 500;       /* kategorier bliver hvide igen, hvis man ikke går til underpunkterne */
+  var RESET_DELAY = 0;         /* kategorier bliver hvide igen med det samme, hvis man ikke går til underpunkterne */
 
   function parts(menu) {
     var details = menu.closest('details');
@@ -154,13 +154,28 @@
     });
 
     /* Forlader man Men/Women/Accessories uden at gå over til underpunkterne eller billedet,
-       bliver kategorierne hvide igen efter et halvt sekund */
+       bliver kategorierne hvide igen med det samme (ligesom venstre kolonne) */
     var zones = menu.querySelectorAll('.fm-mm-groups, .fm-mm-panels, .fm-mm-images');
     function inZones(node) {
       if (!node) return false;
       for (var i = 0; i < zones.length; i++) { if (zones[i].contains(node)) return true; }
       return false;
     }
+    /* I Men/Women/Accessories-kolonnen: er musen ikke på et ord, nulstilles markeringen med det samme
+       (ligesom venstre kolonne) – medmindre musen er på vej til højre mod underpunkterne */
+    var groupsColumn = menu.querySelector('.fm-mm-groups');
+    if (groupsColumn) {
+      groupsColumn.addEventListener('mousemove', function (event) {
+        if (event.target.closest('[data-fm-group]')) return;
+        if (!menu.classList.contains('fm-has-sel')) return;
+        var selected = menu.querySelector('[data-fm-group].is-on');
+        if (!selected) return;
+        var rect = selected.getBoundingClientRect();
+        if (event.clientX > rect.right) return; /* på vej mod underpunkterne */
+        activate(menu, menu.__fmCurrent || '1', false);
+      });
+    }
+
     zones.forEach(function (zone) {
       zone.addEventListener('mouseenter', function () { clearTimeout(menu.__fmResetTimer); });
       zone.addEventListener('mouseleave', function (event) {
