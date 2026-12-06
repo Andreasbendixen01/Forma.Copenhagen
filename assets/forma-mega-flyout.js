@@ -55,7 +55,7 @@
     menu.__fmClosing = false;
     menu.__fmFinishing = false;
     clearTimeout(menu.__fmCloseTimer);
-    clearTimeout(menu.__fmLeaveTimer);
+    clearTimeout(menu.__fmLeaveTimer); menu.__fmLeaveTimer = null;
     cancelAnimations(menu);
     menu.classList.remove('fm-closing', 'fm-closed');
   }
@@ -143,14 +143,49 @@
       if (menu.__fmFinishing) event.stopPropagation();
     }, true);
 
-    details.addEventListener('mouseenter', function () {
+    /* Menuen lukker kun, når musen forlader selve menuen – ud af bunden, ud til siden,
+       over på et andet menupunkt/ikon i toppen eller helt ud af vinduet.
+       Det tomme stykke af headeren omkring fx WARDROBE tæller som en del af menuen. */
+    function scheduleClose() {
+      if (menu.__fmLeaveTimer) return;
+      menu.__fmLeaveTimer = setTimeout(function () { menu.__fmLeaveTimer = null; closeMenu(menu); }, LEAVE_TOLERANCE);
+    }
+    function cancelClose() {
       clearTimeout(menu.__fmLeaveTimer);
+      menu.__fmLeaveTimer = null;
+    }
+    function shouldClose(x, y, target) {
+      if (target && details.contains(target)) return false;
+      var box = menu.getBoundingClientRect();
+      if (y > box.bottom) return true;
+      if (y >= box.top) return x < box.left || x > box.right;
+      /* Oppe i headeren: luk kun, hvis musen er på et andet link/knap end vores eget menupunkt */
+      var hit = target && target.closest ? target.closest('a, button, summary, details, input, [role="button"]') : null;
+      return !!hit && !details.contains(hit);
+    }
+    function evaluate(event, target) {
+      if (!details.open || menu.__fmClosing) return;
+      if (shouldClose(event.clientX, event.clientY, target)) scheduleClose();
+      else cancelClose();
+    }
+
+    details.addEventListener('mouseenter', function () {
+      cancelClose();
       if (menu.__fmClosing && !menu.__fmFinishing) resetClosing(menu);
     });
 
-    details.addEventListener('mouseleave', function () {
-      clearTimeout(menu.__fmLeaveTimer);
-      menu.__fmLeaveTimer = setTimeout(function () { closeMenu(menu); }, LEAVE_TOLERANCE);
+    details.addEventListener('mouseleave', function (event) {
+      evaluate(event, event.relatedTarget);
+    });
+
+    document.addEventListener('mousemove', function (event) {
+      if (!details.open || details.contains(event.target)) return;
+      evaluate(event, event.target);
+    }, { passive: true });
+
+    /* Musen helt ud af browservinduet */
+    document.documentElement.addEventListener('mouseleave', function () {
+      if (details.open && !menu.__fmClosing) scheduleClose();
     });
 
     /* Forlader man Men/Women/Accessories uden at gå over til underpunkterne eller billedet,
