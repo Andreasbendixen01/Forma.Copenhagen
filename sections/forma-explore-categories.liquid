@@ -1,161 +1,263 @@
 
 {% comment %}
-  FORMA — Explore Categories
-  Standalone category navigation section
+  FORMA – Explore Categories
+  Category navigation for the Places Guide
 {% endcomment %}
 
-{% style %}
-  #shopify-section-{{ section.id }} {
-    background: {{ section.settings.background_color }};
-    color: {{ section.settings.text_color }};
-  }
+<section
+  id="forma-explore-categories-{{ section.id }}"
+  class="forma-explore-categories"
+  data-forma-category-nav
+>
+  <div class="forma-explore-categories__inner">
 
-  #shopify-section-{{ section.id }} .forma-categories {
-    width: 100%;
-    padding: {{ section.settings.padding_top }}px 0
-      {{ section.settings.padding_bottom }}px;
-    border-bottom: 1px solid {{ section.settings.border_color }};
-  }
+    <div class="forma-explore-categories__heading">
+      {{ section.settings.heading }}
+    </div>
 
-  #shopify-section-{{ section.id }} .forma-categories__inner {
-    width: calc(100% - 48px);
-    max-width: 1440px;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    gap: 42px;
-  }
-
-  #shopify-section-{{ section.id }} .forma-categories__heading {
-    flex: 0 0 auto;
-    padding-right: 36px;
-    border-right: 1px solid {{ section.settings.border_color }};
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.09em;
-    text-transform: uppercase;
-    white-space: nowrap;
-  }
-
-  #shopify-section-{{ section.id }} .forma-categories__list {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 34px;
-    flex: 1;
-    min-width: 0;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  #shopify-section-{{ section.id }} .forma-categories__list::-webkit-scrollbar {
-    display: none;
-  }
-
-  #shopify-section-{{ section.id }} .forma-categories__link {
-    display: inline-block;
-    position: relative;
-    padding: 5px 0 9px;
-    color: inherit;
-    text-decoration: none;
-    font-size: 11px;
-    font-weight: 400;
-    letter-spacing: 0.07em;
-    text-transform: uppercase;
-    white-space: nowrap;
-    opacity: 0.85;
-    transition: opacity 0.2s ease;
-  }
-
-  #shopify-section-{{ section.id }} .forma-categories__link:hover {
-    opacity: 1;
-  }
-
-  #shopify-section-{{ section.id }} .forma-categories__link.is-active {
-    opacity: 1;
-  }
-
-  #shopify-section-{{ section.id }} .forma-categories__link.is-active::after {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 1.5px;
-    background: {{ section.settings.text_color }};
-  }
-
-  @media screen and (max-width: 749px) {
-    #shopify-section-{{ section.id }} .forma-categories {
-      padding: 18px 0;
-    }
-
-    #shopify-section-{{ section.id }} .forma-categories__inner {
-      width: calc(100% - 32px);
-      display: block;
-    }
-
-    #shopify-section-{{ section.id }} .forma-categories__heading {
-      display: block;
-      border-right: none;
-      padding: 0 0 13px;
-      font-size: 10px;
-    }
-
-    #shopify-section-{{ section.id }} .forma-categories__list {
-      justify-content: flex-start;
-      gap: 26px;
-      width: 100%;
-    }
-
-    #shopify-section-{{ section.id }} .forma-categories__link {
-      font-size: 10px;
-    }
-  }
-{% endstyle %}
-
-<section class="forma-categories">
-  <div class="forma-categories__inner">
-
-    {% if section.settings.show_heading %}
-      <div class="forma-categories__heading">
-        {{ section.settings.heading }}
-      </div>
-    {% endif %}
+    <div class="forma-explore-categories__divider"></div>
 
     <nav
-      class="forma-categories__list"
+      class="forma-explore-categories__nav"
       aria-label="Explore categories"
     >
-      {% for block in section.blocks %}
-        <a
-          href="{{ block.settings.url | default: '#all-places' }}"
-          class="forma-categories__link{% if block.settings.active %} is-active{% endif %}"
-          {% if block.settings.active %}
-            aria-current="page"
-          {% endif %}
-          {{ block.shopify_attributes }}
-        >
-          {{ block.settings.title }}
-        </a>
-      {% endfor %}
+      <button
+        type="button"
+        class="forma-explore-categories__item is-active"
+        data-category="all"
+        aria-pressed="true"
+      >
+        All Places
+      </button>
+
+      <button
+        type="button"
+        class="forma-explore-categories__item"
+        data-category="cafes"
+        aria-pressed="false"
+      >
+        Cafés
+      </button>
+
+      <button
+        type="button"
+        class="forma-explore-categories__item"
+        data-category="restaurants"
+        aria-pressed="false"
+      >
+        Restaurants
+      </button>
+
+      <button
+        type="button"
+        class="forma-explore-categories__item"
+        data-category="wine-bars"
+        aria-pressed="false"
+      >
+        Wine Bars
+      </button>
+
+      <button
+        type="button"
+        class="forma-explore-categories__item"
+        data-category="bakeries"
+        aria-pressed="false"
+      >
+        Bakeries
+      </button>
+
+      <button
+        type="button"
+        class="forma-explore-categories__item"
+        data-category="brunch"
+        aria-pressed="false"
+      >
+        Brunch
+      </button>
+
+      <button
+        type="button"
+        class="forma-explore-categories__item"
+        data-category="fine-dining"
+        aria-pressed="false"
+      >
+        Fine Dining
+      </button>
     </nav>
 
   </div>
 </section>
 
+<style>
+  #forma-explore-categories-{{ section.id }} {
+    width: 100%;
+    background: {{ section.settings.background_color }};
+    color: {{ section.settings.text_color }};
+  }
+
+  #forma-explore-categories-{{ section.id }} .forma-explore-categories__inner {
+    width: calc(100% - 88px);
+    max-width: 1440px;
+    margin: 0 auto;
+    min-height: 68px;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid {{ section.settings.border_color }};
+    gap: 44px;
+  }
+
+  #forma-explore-categories-{{ section.id }} .forma-explore-categories__heading {
+    flex: 0 0 auto;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.075em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  #forma-explore-categories-{{ section.id }} .forma-explore-categories__divider {
+    width: 1px;
+    height: 23px;
+    background: {{ section.settings.border_color }};
+    flex: 0 0 auto;
+  }
+
+  #forma-explore-categories-{{ section.id }} .forma-explore-categories__nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: 1;
+    gap: 28px;
+    min-width: 0;
+  }
+
+  #forma-explore-categories-{{ section.id }} .forma-explore-categories__item {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 68px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.055em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    cursor: pointer;
+    opacity: 0.9;
+    transition: opacity 0.2s ease;
+  }
+
+  #forma-explore-categories-{{ section.id }} .forma-explore-categories__item::after {
+    content: "";
+    position: absolute;
+    bottom: 13px;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s ease;
+  }
+
+  #forma-explore-categories-{{ section.id }} .forma-explore-categories__item:hover {
+    opacity: 0.6;
+  }
+
+  #forma-explore-categories-{{ section.id }} .forma-explore-categories__item.is-active {
+    opacity: 1;
+  }
+
+  #forma-explore-categories-{{ section.id }} .forma-explore-categories__item.is-active::after {
+    transform: scaleX(1);
+  }
+
+  @media screen and (max-width: 900px) {
+    #forma-explore-categories-{{ section.id }} .forma-explore-categories__inner {
+      width: calc(100% - 40px);
+      gap: 22px;
+    }
+
+    #forma-explore-categories-{{ section.id }} .forma-explore-categories__nav {
+      gap: 25px;
+      overflow-x: auto;
+      justify-content: flex-start;
+      scrollbar-width: none;
+    }
+
+    #forma-explore-categories-{{ section.id }} .forma-explore-categories__nav::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  @media screen and (max-width: 600px) {
+    #forma-explore-categories-{{ section.id }} .forma-explore-categories__inner {
+      width: calc(100% - 32px);
+      min-height: 62px;
+      gap: 18px;
+    }
+
+    #forma-explore-categories-{{ section.id }} .forma-explore-categories__heading {
+      font-size: 10px;
+    }
+
+    #forma-explore-categories-{{ section.id }} .forma-explore-categories__divider {
+      height: 20px;
+    }
+
+    #forma-explore-categories-{{ section.id }} .forma-explore-categories__item {
+      min-height: 62px;
+      font-size: 10px;
+    }
+
+    #forma-explore-categories-{{ section.id }} .forma-explore-categories__item::after {
+      bottom: 10px;
+    }
+  }
+</style>
+
+<script>
+  (() => {
+    const section = document.getElementById(
+      'forma-explore-categories-{{ section.id }}'
+    );
+
+    if (!section || section.dataset.initialized === 'true') return;
+
+    section.dataset.initialized = 'true';
+
+    const buttons = section.querySelectorAll('[data-category]');
+
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const category = button.dataset.category;
+
+        buttons.forEach((item) => {
+          const active = item === button;
+
+          item.classList.toggle('is-active', active);
+          item.setAttribute('aria-pressed', String(active));
+        });
+
+        document.dispatchEvent(
+          new CustomEvent('forma:category-change', {
+            detail: { category }
+          })
+        );
+      });
+    });
+  })();
+</script>
+
 {% schema %}
 {
-  "name": "FORMA – Explore Categories",
-  "tag": "section",
-  "class": "forma-explore-categories",
+  "name": "FORMA - Explore Categories",
   "settings": [
-    {
-      "type": "checkbox",
-      "id": "show_heading",
-      "label": "Show heading",
-      "default": true
-    },
     {
       "type": "text",
       "id": "heading",
@@ -163,126 +265,27 @@
       "default": "Explore Categories"
     },
     {
-      "type": "header",
-      "content": "Colors"
-    },
-    {
       "type": "color",
       "id": "background_color",
-      "label": "Background",
-      "default": "#FFFFFF"
+      "label": "Background color",
+      "default": "#FAF9F6"
     },
     {
       "type": "color",
       "id": "text_color",
-      "label": "Text",
-      "default": "#222222"
+      "label": "Text color",
+      "default": "#111111"
     },
     {
       "type": "color",
       "id": "border_color",
-      "label": "Border",
-      "default": "#E5E5E5"
-    },
-    {
-      "type": "header",
-      "content": "Spacing"
-    },
-    {
-      "type": "range",
-      "id": "padding_top",
-      "label": "Top spacing",
-      "min": 0,
-      "max": 60,
-      "step": 2,
-      "default": 20,
-      "unit": "px"
-    },
-    {
-      "type": "range",
-      "id": "padding_bottom",
-      "label": "Bottom spacing",
-      "min": 0,
-      "max": 60,
-      "step": 2,
-      "default": 20,
-      "unit": "px"
+      "label": "Border color",
+      "default": "#E5E3DF"
     }
   ],
-  "blocks": [
-    {
-      "type": "category",
-      "name": "Category",
-      "settings": [
-        {
-          "type": "text",
-          "id": "title",
-          "label": "Category name",
-          "default": "Restaurants"
-        },
-        {
-          "type": "url",
-          "id": "url",
-          "label": "Category link"
-        },
-        {
-          "type": "checkbox",
-          "id": "active",
-          "label": "Active category",
-          "default": false
-        }
-      ]
-    }
-  ],
-  "max_blocks": 15,
   "presets": [
     {
-      "name": "FORMA – Explore Categories",
-      "blocks": [
-        {
-          "type": "category",
-          "settings": {
-            "title": "All Places",
-            "active": true
-          }
-        },
-        {
-          "type": "category",
-          "settings": {
-            "title": "Cafés"
-          }
-        },
-        {
-          "type": "category",
-          "settings": {
-            "title": "Restaurants"
-          }
-        },
-        {
-          "type": "category",
-          "settings": {
-            "title": "Wine Bars"
-          }
-        },
-        {
-          "type": "category",
-          "settings": {
-            "title": "Bakeries"
-          }
-        },
-        {
-          "type": "category",
-          "settings": {
-            "title": "Brunch"
-          }
-        },
-        {
-          "type": "category",
-          "settings": {
-            "title": "Fine Dining"
-          }
-        }
-      ]
+      "name": "FORMA - Explore Categories"
     }
   ]
 }
