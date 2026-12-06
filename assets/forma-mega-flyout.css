@@ -194,3 +194,26 @@
   object-fit: contain;
   object-position: left top;
 }
+
+/* Større billede uden at menuen bliver højere: billedet fylder kolonnens bredde og
+   må gå ned i den tomme luft under kolonnerne (det påvirker ikke menuens højde) */
+.fm-mm .fm-mm-gimg.is-active {
+  bottom: auto;
+  height: auto;
+}
+
+.fm-mm .fm-mm-gimg__link {
+  height: auto !important;
+}
+
+.fm-mm .fm-mm-gimg img {
+  width: 100%;
+  height: auto;
+  max-height: calc(100% + 20vh);
+  object-fit: cover;
+}
+
+.fm-mm .mega-menu__linklist,
+.fm-mm .mega-menu__linklist > li.fm-mm-images {
+  overflow: visible !important;
+}
