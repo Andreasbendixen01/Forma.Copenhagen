@@ -1,7 +1,7 @@
 
 {% comment %}
   FORMA - Explore Categories
-  Horizontal category navigation
+  Rounded pill navigation
 {% endcomment %}
 
 {% style %}
@@ -13,8 +13,8 @@
   #shopify-section-{{ section.id }} .forma-categories {
     width: 100%;
     padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px;
-    border-bottom: 1px solid {{ section.settings.border_color }};
     box-sizing: border-box;
+    border-bottom: 1px solid {{ section.settings.border_color }};
   }
 
   #shopify-section-{{ section.id }} .forma-categories__inner {
@@ -22,105 +22,104 @@
     max-width: {{ section.settings.max_width }}px;
     margin: 0 auto;
     display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 44px;
+    gap: 24px;
     box-sizing: border-box;
   }
 
+  /* Heading */
+
   #shopify-section-{{ section.id }} .forma-categories__heading {
-    flex-shrink: 0;
-    padding-right: 44px;
-    border-right: 1px solid {{ section.settings.border_color }};
     font-size: 12px;
     font-weight: 500;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    white-space: nowrap;
+    text-align: center;
   }
+
+  /* Navigation */
 
   #shopify-section-{{ section.id }} .forma-categories__nav {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 28px;
-    flex: 1;
-    min-width: 0;
-  }
-
-  #shopify-section-{{ section.id }} .forma-categories__link {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    padding: 8px 0;
-    color: inherit;
-    text-decoration: none;
-    font-size: 12px;
-    font-weight: 400;
-    letter-spacing: 0.055em;
-    text-transform: uppercase;
-    white-space: nowrap;
-    opacity: 0.85;
-    transition: opacity 0.2s ease;
-  }
-
-  #shopify-section-{{ section.id }} .forma-categories__link:hover {
-    opacity: 1;
-  }
-
-  #shopify-section-{{ section.id }} .forma-categories__link::after {
-    content: "";
-    position: absolute;
-    bottom: 1px;
-    left: 0;
-    width: 0;
-    height: 1px;
-    background: currentColor;
-    transition: width 0.25s ease;
-  }
-
-  #shopify-section-{{ section.id }} .forma-categories__link.is-active {
-    opacity: 1;
-  }
-
-  #shopify-section-{{ section.id }} .forma-categories__link.is-active::after {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
     width: 100%;
   }
 
-  @media screen and (max-width: 1100px) {
-    #shopify-section-{{ section.id }} .forma-categories__inner {
-      gap: 24px;
-    }
+  /* Pill buttons */
 
-    #shopify-section-{{ section.id }} .forma-categories__heading {
-      padding-right: 24px;
-    }
+  #shopify-section-{{ section.id }} .forma-categories__link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 56px;
+    padding: 14px 42px;
+    box-sizing: border-box;
 
-    #shopify-section-{{ section.id }} .forma-categories__nav {
-      justify-content: flex-start;
-      overflow-x: auto;
-      scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
-    }
+    border: 1px solid #DDDDDD;
+    border-radius: 999px;
 
-    #shopify-section-{{ section.id }} .forma-categories__nav::-webkit-scrollbar {
-      display: none;
-    }
+    background: transparent;
+    color: {{ section.settings.text_color }};
+
+    text-decoration: none;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 1.2;
+    white-space: nowrap;
+
+    cursor: pointer;
+    transition:
+      background 0.25s ease,
+      color 0.25s ease,
+      border-color 0.25s ease,
+      transform 0.25s ease;
   }
 
-  @media screen and (max-width: 600px) {
+  /* Active button */
+
+  #shopify-section-{{ section.id }} .forma-categories__link.is-active {
+    background: #111111;
+    border-color: #111111;
+    color: #FFFFFF;
+  }
+
+  /* Hover */
+
+  #shopify-section-{{ section.id }} .forma-categories__link:not(.is-active):hover {
+    border-color: #111111;
+    background: #F7F7F7;
+  }
+
+  #shopify-section-{{ section.id }} .forma-categories__link.is-active:hover {
+    background: #333333;
+    border-color: #333333;
+  }
+
+  /* Mobile */
+
+  @media screen and (max-width: 749px) {
     #shopify-section-{{ section.id }} .forma-categories__inner {
       width: calc(100% - 32px);
-      display: block;
-    }
-
-    #shopify-section-{{ section.id }} .forma-categories__heading {
-      display: none;
+      gap: 18px;
     }
 
     #shopify-section-{{ section.id }} .forma-categories__nav {
-      gap: 28px;
+      gap: 10px;
+    }
+
+    #shopify-section-{{ section.id }} .forma-categories__link {
+      min-height: 48px;
+      padding: 12px 24px;
+      font-size: 14px;
     }
   }
+
 {% endstyle %}
 
 <div class="forma-categories">
@@ -132,7 +131,10 @@
       </div>
     {% endif %}
 
-    <nav class="forma-categories__nav" aria-label="Explore categories">
+    <nav
+      class="forma-categories__nav"
+      aria-label="Explore categories"
+    >
 
       {% for block in section.blocks %}
 
@@ -150,6 +152,7 @@
         {% endif %}
 
         {% if category_url != blank %}
+
           <a
             href="{{ category_url }}"
             class="forma-categories__link{% if is_active %} is-active{% endif %}"
@@ -158,18 +161,23 @@
           >
             {{ block.settings.title | escape }}
           </a>
+
         {% else %}
+
           <span
             class="forma-categories__link{% if is_active %} is-active{% endif %}"
+            {% if is_active %}aria-current="page"{% endif %}
             {{ block.shopify_attributes }}
           >
             {{ block.settings.title | escape }}
           </span>
+
         {% endif %}
 
       {% endfor %}
 
     </nav>
+
   </div>
 </div>
 
