@@ -177,9 +177,9 @@
       return !(hasNeg && hasPos);
     }
 
-    /* Husk hvor musen forlod ordet – så kan vi se, om den er på vej mod underpunkterne */
+    /* Husk hvor musen sidst var på ordet – så kan vi se, om den er på vej mod underpunkterne */
     menu.querySelectorAll('[data-fm-group]').forEach(function (group) {
-      group.addEventListener('mouseleave', function (event) {
+      group.addEventListener('mousemove', function (event) {
         leavePoint = { x: event.clientX, y: event.clientY };
       });
     });
