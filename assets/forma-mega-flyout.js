@@ -202,7 +202,11 @@
     }
 
     zones.forEach(function (zone) {
-      zone.addEventListener('mouseenter', function () { clearTimeout(menu.__fmResetTimer); });
+      zone.addEventListener('mouseenter', function () {
+        clearTimeout(menu.__fmResetTimer);
+        /* Tilbage på underpunkter/billede: fold den senest valgte kategori ud igen */
+        if (!zone.classList.contains('fm-mm-groups') && menu.__fmCurrent) activate(menu, menu.__fmCurrent, true);
+      });
       zone.addEventListener('mouseleave', function (event) {
         if (inZones(event.relatedTarget)) return;
         /* Mellemrummet mellem kolonnerne tæller ikke som at forlade menuen */
