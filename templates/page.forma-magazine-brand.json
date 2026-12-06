@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 /*
  * ------------------------------------------------------------
  * IMPORTANT: The contents of this file are auto-generated.
@@ -7,6 +8,8 @@
  * made to this file may be overwritten.
  * ------------------------------------------------------------
  */
+=======
+>>>>>>> c31be7f (Import original live Shopify theme)
 {
   "sections": {
     "magazine": {
@@ -77,6 +80,7 @@
         "load_more_label": "Load more articles",
         "empty_text": "No articles here yet. Check back soon.",
         "max_width": 1600,
+<<<<<<< HEAD
         "background": "#ffffff",
         "text": "#111111",
         "muted": "#5e5e5e",
@@ -84,6 +88,16 @@
         "card_background": "#f4f3f0",
         "magazine_page": "magazine",
         "view": "brand"
+=======
+        "background": "#f7f5f1",
+        "text": "#111111",
+        "muted": "#5e5e5e",
+        "line": "#e3e0db",
+        "card_background": "#efece6",
+        "magazine_page": "magazine",
+        "view": "brand",
+        "show_intro": true
+>>>>>>> c31be7f (Import original live Shopify theme)
       }
     }
   },

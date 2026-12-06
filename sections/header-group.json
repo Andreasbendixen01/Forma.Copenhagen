@@ -24,7 +24,15 @@
             "image_1_link": "",
             "image_2_heading": "",
             "image_2_text": "",
+<<<<<<< HEAD
             "image_2_link": ""
+=======
+            "image_2_link": "",
+            "group_image_1": "shopify://shop_images/Ikke-navngivet-1_ae811463-a4fd-45c9-8a6a-aa5784161975.png",
+            "group_link_1": "shopify://collections/les-deux",
+            "group_image_2": "shopify://shop_images/Ikke-navngivet-1_90ffc77d-b7c1-4f53-8ce0-3a2be42e2b02.png",
+            "group_link_2": "shopify://collections/sofie-schnoor"
+>>>>>>> c31be7f (Import original live Shopify theme)
           }
         },
         "mega_menu_cqn3wf": {

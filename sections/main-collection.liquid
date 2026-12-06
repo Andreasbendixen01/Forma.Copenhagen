@@ -215,9 +215,23 @@
       max-width: 100vw !important;
       margin-inline: calc(50% - 50vw) !important;
       grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+<<<<<<< HEAD
     }
   }
 
+=======
+      box-sizing: border-box !important;
+      padding-inline: 5px !important;
+    }
+  }
+
+  /* FORMA — promo blocks bleed to the screen edge; only products keep the 5px side gap */
+  @media screen and (min-width: 1000px) {
+    #shopify-section-{{ section.id }} .product-list__promo.forma-promo--bleed-left { margin-left: -5px !important; }
+    #shopify-section-{{ section.id }} .product-list__promo.forma-promo--bleed-right { margin-right: -5px !important; }
+  }
+
+>>>>>>> c31be7f (Import original live Shopify theme)
   #shopify-section-{{ section.id }} .product-list {
     column-gap: 3px !important;
     row-gap: 18px !important;
@@ -227,7 +241,10 @@
   #shopify-section-{{ section.id }} .product-card__figure {
     margin-inline: 0 !important;
   }
+<<<<<<< HEAD
 
+=======
+>>>>>>> c31be7f (Import original live Shopify theme)
   @media screen and (min-width: 1000px) {
     #shopify-section-{{ section.id }} .product-card__info,
     #shopify-section-{{ section.id }} .product-card__info-wrapper {
@@ -638,6 +655,35 @@
   </div>
 </div>
 
+<<<<<<< HEAD
+=======
+<script>
+  (() => {
+    const section = document.getElementById('shopify-section-{{ section.id }}');
+    if (!section) return;
+    const mq = window.matchMedia('(min-width: 1000px)');
+    const update = () => {
+      const list = section.querySelector('.product-list');
+      if (!list) return;
+      const promos = list.querySelectorAll('.product-list__promo');
+      promos.forEach((p) => p.classList.remove('forma-promo--bleed-left', 'forma-promo--bleed-right'));
+      if (!mq.matches) return;
+      const box = list.getBoundingClientRect();
+      const pad = parseFloat(getComputedStyle(list).paddingLeft) || 0;
+      promos.forEach((p) => {
+        const r = p.getBoundingClientRect();
+        if (r.left - box.left <= pad + 1) p.classList.add('forma-promo--bleed-left');
+        if (box.right - r.right <= pad + 1) p.classList.add('forma-promo--bleed-right');
+      });
+    };
+    update();
+    window.addEventListener('resize', update);
+    window.addEventListener('load', update);
+    new MutationObserver(() => requestAnimationFrame(update)).observe(section, { childList: true, subtree: true });
+  })();
+</script>
+
+>>>>>>> c31be7f (Import original live Shopify theme)
 {% schema %}
 {
   "name": "t:sections.main_collection.name",

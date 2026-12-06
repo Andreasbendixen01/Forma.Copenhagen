@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 /*
  * ------------------------------------------------------------
  * IMPORTANT: The contents of this file are auto-generated.
@@ -7,6 +8,8 @@
  * made to this file may be overwritten.
  * ------------------------------------------------------------
  */
+=======
+>>>>>>> c31be7f (Import original live Shopify theme)
 {
   "type": "footer",
   "name": "Footer group",
@@ -26,7 +29,11 @@
         "show_payment_icons": false,
         "show_powered_by_shopify": false,
         "bottom_link_1_label": "Blogs",
+<<<<<<< HEAD
         "bottom_link_1_url": "",
+=======
+        "bottom_link_1_url": "shopify://pages/blogs",
+>>>>>>> c31be7f (Import original live Shopify theme)
         "bottom_link_2_label": "Collections",
         "bottom_link_2_url": "shopify://collections",
         "show_country_selector": true,

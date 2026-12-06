@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 /*
  * ------------------------------------------------------------
  * IMPORTANT: The contents of this file are auto-generated.
@@ -12,6 +13,16 @@
     "main": {
       "type": "main-list-collections",
       "settings": {}
+=======
+{
+  "sections": {
+    "main": {
+      "type": "forma-list-collections",
+      "settings": {
+        "title": "Collections",
+        "side_padding": 10
+      }
+>>>>>>> c31be7f (Import original live Shopify theme)
     }
   },
   "order": [
