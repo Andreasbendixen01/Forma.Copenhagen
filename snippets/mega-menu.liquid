@@ -1,51 +1,15 @@
 {%- comment -%}
 ------------------------------------------------------------------------------------------------------------------------
-<<<<<<< HEAD
-MEGA MENU COMPONENT
-------------------------------------------------------------------------------------------------------------------------
-
-Render the mega-menu. The mega-menu is a kind of menu optimized for showing a large number of items into several
-columns.
-=======
 MEGA MENU COMPONENT (FORMA flyout)
 ------------------------------------------------------------------------------------------------------------------------
 
 Layout: the first second-level link (e.g. "Discover") is shown as the editorial column on the left. The other
 second-level links (e.g. Men, Women, Accessories) are listed in the middle column. The third-level links of the
 category the mouse is over are shown in the right column (the first category is shown when the menu opens).
->>>>>>> c31be7f (Import original live Shopify theme)
 
 Supported variables
 ************************************
 
-<<<<<<< HEAD
-* link: the link from which we need to render the mega-menu. The link must always be a second level link, but it can
-         also be empty (no links), which is the case if the merchant only want to show images, for instance.
-* block: the block containing all the information about the menu to render
-{%- endcomment -%}
-
-<div class="mega-menu mega-menu--forma {% if block.settings.images_position == 'left' %}mega-menu--reverse{% endif %}" {{ block.shopify_attributes }}>
-  <div class="mega-menu__top">
-    {%- if link.levels > 0 -%}
-      <ul class="mega-menu__linklist unstyled-list">
-        {%- for sub_link in link.links -%}
-          <li class="mega-menu__column">
-            <a href="{{ sub_link.url }}" class="mega-menu__column-title">{{ sub_link.title }}</a>
-
-            {%- if sub_link.links.size > 0 -%}
-              <ul class="mega-menu__sublist unstyled-list">
-                {%- for sub_sub_link in sub_link.links -%}
-                  <li>
-                    <a href="{{ sub_sub_link.url }}" class="mega-menu__link">{{ sub_sub_link.title }}</a>
-                  </li>
-                {%- endfor -%}
-              </ul>
-            {%- endif -%}
-          </li>
-        {%- endfor -%}
-      </ul>
-    {%- endif -%}
-=======
 * link: the link from which we need to render the mega-menu.
 * block: the block containing all the information about the menu to render
 {%- endcomment -%}
@@ -124,7 +88,7 @@ Supported variables
                 <div class="fm-mm-gimg{% if forloop.first %} is-active{% endif %}" data-fm-panel="{{ forloop.index }}">
                   {%- if fm_img != blank -%}
                     <a href="{{ block.settings[fm_link_key] | default: sub_link.url }}" class="fm-mm-gimg__link">
-                      {{- fm_img | image_url: width: 1000 | image_tag: loading: 'lazy', sizes: '340px', widths: '340,680,1000', alt: fm_alt -}}
+                      {{- fm_img | image_url: width: 1320 | image_tag: loading: 'lazy', sizes: '440px', widths: '440,880,1320', alt: fm_alt -}}
                     </a>
                   {%- endif -%}
                 </div>
@@ -140,7 +104,6 @@ Supported variables
         {%- render 'mega-menu-images', block: block, context: 'menu' -%}
       </div>
     {%- endif -%}
->>>>>>> c31be7f (Import original live Shopify theme)
   </div>
 
   <div class="forma-mega-menu-brands">
@@ -163,7 +126,3 @@ Supported variables
     </div>
   </div>
 </div>
-<<<<<<< HEAD
-
-=======
->>>>>>> c31be7f (Import original live Shopify theme)
