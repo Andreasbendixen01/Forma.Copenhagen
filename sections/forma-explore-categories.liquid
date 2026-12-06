@@ -1,6 +1,6 @@
 
 {% comment %}
-  FORMA – Explore Categories
+  FORMA - Explore Categories
   Horizontal category navigation
 {% endcomment %}
 
@@ -14,6 +14,7 @@
     width: 100%;
     padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px;
     border-bottom: 1px solid {{ section.settings.border_color }};
+    box-sizing: border-box;
   }
 
   #shopify-section-{{ section.id }} .forma-categories__inner {
@@ -23,6 +24,7 @@
     display: flex;
     align-items: center;
     gap: 44px;
+    box-sizing: border-box;
   }
 
   #shopify-section-{{ section.id }} .forma-categories__heading {
@@ -40,7 +42,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 32px;
+    gap: 28px;
     flex: 1;
     min-width: 0;
   }
@@ -84,7 +86,7 @@
     width: 100%;
   }
 
-  @media screen and (max-width: 900px) {
+  @media screen and (max-width: 1100px) {
     #shopify-section-{{ section.id }} .forma-categories__inner {
       gap: 24px;
     }
@@ -94,7 +96,6 @@
     }
 
     #shopify-section-{{ section.id }} .forma-categories__nav {
-      gap: 26px;
       justify-content: flex-start;
       overflow-x: auto;
       scrollbar-width: none;
@@ -134,8 +135,9 @@
     <nav class="forma-categories__nav" aria-label="Explore categories">
 
       {% for block in section.blocks %}
-        {% assign category_url = block.settings.link.url %}
+
         {% assign is_active = false %}
+        {% assign category_url = block.settings.link %}
 
         {% if block.settings.active %}
           {% assign is_active = true %}
@@ -188,7 +190,7 @@
       "min": 1000,
       "max": 1800,
       "step": 50,
-      "default": 1440,
+      "default": 1400,
       "unit": "px"
     },
     {
