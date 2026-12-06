@@ -233,3 +233,11 @@
   right: 0 !important;
   width: min(calc(100% - 20px), 440px, calc(20vh + 200px)) !important;
 }
+
+/* Centrér billedet mellem stregen og menuens højre kant */
+.fm-mm .mega-menu__linklist > li.fm-mm-images .fm-mm-gimg.is-active {
+  left: 0 !important;
+  right: 0 !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
