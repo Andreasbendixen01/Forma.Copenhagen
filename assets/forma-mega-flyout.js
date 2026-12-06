@@ -11,7 +11,7 @@
   var COLUMN_DURATION = 300;   /* samme som når menuen åbner */
   var COLUMN_STAGGER = 100;
   var PANEL_DURATION = 250;
-  var LEAVE_TOLERANCE = 250;   /* tid til at flytte musen fra menupunktet ned i menuen */
+  var LEAVE_TOLERANCE = 40;   /* tid til at flytte musen fra menupunktet ned i menuen */
   var RESET_DELAY = 0;         /* kategorier bliver hvide igen med det samme, hvis man ikke går til underpunkterne */
 
   function parts(menu) {
